@@ -3,18 +3,20 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Vista;
-
+import Modelo.LogicaCalculadora;
 /**
- *
  * @author samue
  */
 public class VistaCalculadoraa extends javax.swing.JFrame {
-
+private LogicaCalculadora logica;
+private double primerNumero;
+private String operacion;
     /**
      * Creates new form VistaCalculadoraa
      */
     public VistaCalculadoraa() {
         initComponents();
+        logica = new LogicaCalculadora();
     }
 
     /**
