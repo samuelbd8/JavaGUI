@@ -29,16 +29,18 @@ private String operacion;
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        numero1 = new javax.swing.JTextField();
+        Numero1 = new javax.swing.JTextField();
         Numero2 = new javax.swing.JTextField();
         boton1 = new javax.swing.JButton();
+        resultado = new javax.swing.JLabel();
+        boton2 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        numero1.setText("Primer numero...");
-        numero1.addActionListener(new java.awt.event.ActionListener() {
+        Numero1.setText("Primer numero...");
+        Numero1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                numero1ActionPerformed(evt);
+                Numero1ActionPerformed(evt);
             }
         });
 
@@ -56,6 +58,15 @@ private String operacion;
             }
         });
 
+        resultado.setText("RESULTADO:");
+
+        boton2.setText("RESTAR");
+        boton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                boton2ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -63,25 +74,29 @@ private String operacion;
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(29, 29, 29)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(resultado, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(Numero2, javax.swing.GroupLayout.DEFAULT_SIZE, 127, Short.MAX_VALUE)
-                    .addComponent(numero1))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 100, Short.MAX_VALUE)
-                .addComponent(boton1)
-                .addGap(60, 60, 60))
+                    .addComponent(Numero1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 101, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(boton1)
+                    .addComponent(boton2))
+                .addGap(59, 59, 59))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(49, 49, 49)
-                .addComponent(numero1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(Numero2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(2, 2, 2)
-                        .addComponent(boton1)))
-                .addContainerGap(177, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Numero1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(boton1))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Numero2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(boton2))
+                .addGap(33, 33, 33)
+                .addComponent(resultado)
+                .addContainerGap(126, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -108,14 +123,38 @@ private String operacion;
         // TODO add your handling code here:
     }//GEN-LAST:event_Numero2ActionPerformed
 
-    private void numero1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_numero1ActionPerformed
+    private void Numero1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Numero1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_numero1ActionPerformed
+    }//GEN-LAST:event_Numero1ActionPerformed
 
     private void boton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boton1ActionPerformed
         // TODO add your handling code here:
+        // Validar que ninguna de las dos cajas este vacia
+        if(!Numero1.getText().isEmpty()&& !Numero2.getText().isEmpty()){
+        //Capturar los datos y convertirlos a doubles
+        double num1=Double.parseDouble(Numero1.getText());
+        double num2=Double.parseDouble(Numero2.getText());
+      
+        //Llamamos nuestro backend
+        double respuesta = logica.sumar(num1, num2);
+        //Mostramos resultado
+        resultado.setText("RESULTADO: " +respuesta);
+        }
     }//GEN-LAST:event_boton1ActionPerformed
 
+    private void boton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boton2ActionPerformed
+        // TODO add your handling code here:
+if(!Numero1.getText().isEmpty()&& !Numero2.getText().isEmpty()){
+        //Capturar los datos y convertirlos a doubles
+        double num1=Double.parseDouble(Numero1.getText());
+        double num2=Double.parseDouble(Numero2.getText());
+      
+        //Llamamos nuestro backend
+        double respuesta2 = logica.restar(num1, num2);
+        //Mostramos resultado
+        resultado.setText("RESULTADO: " +respuesta2);
+    }//GEN-LAST:event_boton2ActionPerformed
+    }
     /**
      * @param args the command line arguments
      */
@@ -152,9 +191,11 @@ private String operacion;
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextField Numero1;
     private javax.swing.JTextField Numero2;
     private javax.swing.JButton boton1;
+    private javax.swing.JButton boton2;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField numero1;
+    private javax.swing.JLabel resultado;
     // End of variables declaration//GEN-END:variables
 }
